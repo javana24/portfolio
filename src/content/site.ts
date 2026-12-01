@@ -381,7 +381,7 @@ export const chat = {
     {
       id: "work",
       question: "¿A qué te dedicas?",
-      keywords: ["dedicas", "trabajo", "trabajas", "empresa", "haces", "puesto", "cargo", "quien eres", "quién eres"],
+      keywords: ["dedicas", "trabajas", "empresa", "puesto", "cargo", "quien eres", "~trabajo", "~haces"],
       answer: {
         text: "Desde octubre de 2026 llevo la informática de Servicios Empresariales Direct Marketing, en Málaga. Desarrollo herramientas de gestión a medida (fichajes, un sistema para un parking, dashboards), monto automatizaciones y chatbots, y me encargo de los servidores.",
       },

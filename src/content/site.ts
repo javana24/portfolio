@@ -41,6 +41,13 @@ export type Architecture = {
   note?: string;
 };
 
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type Project = {
   id: string;
   name: string;
@@ -53,6 +60,7 @@ export type Project = {
   links: readonly ProjectLink[];
   note?: string;
   architecture?: Architecture;
+  image?: ProjectImage;
 };
 
 export const projects: readonly Project[] = [
@@ -132,6 +140,12 @@ export const projects: readonly Project[] = [
     ],
     stack: ["Angular", "TypeScript", "Tailwind", "Node.js", "Firebase", "Groq", "Ollama", "Kotlin"],
     role: "Sobre todo la parte web (Angular, TypeScript y Firebase)",
+    image: {
+      src: "/capturas/iris",
+      alt: "Portada de IRIS con el simulador de chat",
+      width: 1280,
+      height: 800,
+    },
     links: [
       { label: "Ver demo", href: "https://www.irisapp.es/", primary: true },
       { label: "Código web", href: "https://github.com/javana24/Iris" },

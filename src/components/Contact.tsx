@@ -13,13 +13,13 @@ export function Contact() {
               Contacto
             </p>
             <h2 className="mt-3 max-w-2xl font-[family-name:var(--font-display)] text-4xl leading-tight tracking-tight md:text-5xl">
-              Desarrollador junior, escríbeme.
+              ¿Hablamos? Escríbeme.
             </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[rgba(243,239,230,0.75)]">
+              Respondo por email o por LinkedIn.
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={site.links.phone} className="btn-primary px-5 py-3 text-sm">
-                {site.phone}
-              </a>
-              <a href={site.links.email} className="btn-ghost-dark px-5 py-3 text-sm">
+              <a href={site.links.email} className="btn-primary px-5 py-3 text-sm">
                 {site.email}
               </a>
               <a

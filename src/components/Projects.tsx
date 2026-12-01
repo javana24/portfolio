@@ -1,5 +1,6 @@
 "use client";
 
+import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { FadeIn } from "@/components/FadeIn";
 import { projects } from "@/content/site";
 
@@ -10,7 +11,7 @@ export function Projects() {
         <FadeIn>
           <h2 className="section-title">Proyectos</h2>
           <p className="section-lead">
-            Iris es el proyecto que más me define. TripMate lo hice en equipo.
+            Lo que hago en mi trabajo actual, el proyecto que más me define y lo que aprendí en IUITLM.
           </p>
         </FadeIn>
 
@@ -34,11 +35,42 @@ export function Projects() {
                   <span className="text-sm text-[var(--muted)]">{project.year}</span>
                 </div>
 
+                {project.image && (
+                  <div className="mt-6 overflow-hidden rounded-xl border border-[var(--line)] bg-white shadow-sm">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.image.src}
+                      alt={project.image.alt}
+                      width={project.image.width}
+                      height={project.image.height}
+                      loading="lazy"
+                      className="block h-auto w-full"
+                      onError={(event) => {
+                        const wrapper = event.currentTarget.parentElement;
+                        if (wrapper) wrapper.style.display = "none";
+                      }}
+                    />
+                  </div>
+                )}
+
                 <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--ink-soft)] md:text-lg">
                   {project.summary}
                 </p>
 
-                <p className="mt-4 text-sm font-medium text-[var(--ink)]">
+                {project.highlights && project.highlights.length > 0 && (
+                  <ul className="mt-5 max-w-3xl space-y-2">
+                    {project.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="relative pl-5 text-[var(--ink-soft)] leading-relaxed before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-[var(--coral)]"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <p className="mt-5 text-sm font-medium text-[var(--ink)]">
                   {project.role}
                 </p>
 
@@ -53,24 +85,34 @@ export function Projects() {
                   ))}
                 </ul>
 
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href={project.links.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary px-4 py-2.5 text-sm"
-                  >
-                    Ver demo
-                  </a>
-                  <a
-                    href={project.links.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary px-4 py-2.5 text-sm"
-                  >
-                    Código
-                  </a>
-                </div>
+                {project.architecture && (
+                  <ArchitectureDiagram
+                    architecture={project.architecture}
+                    defaultOpen={index === 0}
+                  />
+                )}
+
+                {project.links.length > 0 ? (
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    {project.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${link.primary ? "btn-primary" : "btn-secondary"} px-4 py-2.5 text-sm`}
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  project.note && (
+                    <p className="mt-8 inline-flex items-center gap-2 rounded-md border border-dashed border-[var(--line)] px-3 py-2 text-xs font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
+                      {project.note}
+                    </p>
+                  )
+                )}
               </article>
             </FadeIn>
           ))}

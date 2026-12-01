@@ -7,7 +7,7 @@ export function Footer() {
         <p>
           © {new Date().getFullYear()} {site.fullName}
         </p>
-        <p>Málaga · DAM · CPIFP Alan Turing</p>
+        <p>{site.location} · Desarrollo y sistemas</p>
       </div>
     </footer>
   );

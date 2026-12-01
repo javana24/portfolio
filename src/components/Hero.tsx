@@ -29,7 +29,7 @@ export function Hero() {
       <div className="shell relative flex min-h-[calc(100svh-4rem)] flex-col justify-end pb-20 pt-24 md:justify-center md:pb-28 md:pt-16">
         <FadeIn>
           <p className="mb-4 text-sm font-medium uppercase tracking-[0.18em] text-[var(--sea)]">
-            {site.location} · DAM · Alan Turing
+            {site.kicker}
           </p>
         </FadeIn>
 
@@ -39,8 +39,14 @@ export function Hero() {
           </h1>
         </FadeIn>
 
+        <FadeIn delay={0.12}>
+          <p className="mt-5 text-base font-medium text-[var(--ink)] md:text-lg">
+            {site.role}
+          </p>
+        </FadeIn>
+
         <FadeIn delay={0.16}>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--ink-soft)] md:text-xl">
+          <p className="mt-3 max-w-xl text-lg leading-relaxed text-[var(--ink-soft)] md:text-xl">
             {site.tagline}
           </p>
         </FadeIn>
@@ -50,8 +56,8 @@ export function Hero() {
             <a href="#work" className="btn-primary px-5 py-3 text-sm">
               Ver proyectos
             </a>
-            <a href={site.links.phone} className="btn-secondary px-5 py-3 text-sm">
-              {site.phone}
+            <a href={site.links.email} className="btn-secondary px-5 py-3 text-sm">
+              Escríbeme
             </a>
             <a
               href={site.links.github}

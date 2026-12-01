@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
+import { ChatWidget } from "@/components/ChatWidget";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -84,6 +85,7 @@ export default function RootLayout({
         <main>{children}</main>
         <Contact />
         <Footer />
+        <ChatWidget />
       </body>
     </html>
   );

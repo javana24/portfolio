@@ -1,5 +1,6 @@
 "use client";
 
+import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { FadeIn } from "@/components/FadeIn";
 import { projects } from "@/content/site";
 
@@ -65,6 +66,13 @@ export function Projects() {
                     </li>
                   ))}
                 </ul>
+
+                {project.architecture && (
+                  <ArchitectureDiagram
+                    architecture={project.architecture}
+                    defaultOpen={index === 0}
+                  />
+                )}
 
                 {project.links.length > 0 ? (
                   <div className="mt-8 flex flex-wrap gap-3">

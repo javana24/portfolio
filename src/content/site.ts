@@ -239,47 +239,6 @@ export const projects: readonly Project[] = [
       ],
     },
   },
-  {
-    id: "tripmate",
-    name: "TripMate",
-    year: "2025",
-    badge: "Proyecto en equipo",
-    summary:
-      "App de viajes con front en Angular + Firebase y API en Node. Aporté al desarrollo web y al backend del equipo: pantallas, flujos y piezas del servicio.",
-    stack: ["Angular", "Firebase", "Node.js", "TypeScript", "Kotlin"],
-    role: "Colaboración front y back",
-    links: [
-      { label: "Código", href: "https://github.com/albertoomaldonadoo/TRIPMATEAI-WEB-FB", primary: true },
-    ],
-    architecture: {
-      nodes: {
-        web: {
-          label: "Web",
-          sub: "Angular",
-          detail: "Pantallas y flujos de la app de viajes.",
-        },
-        firebase: {
-          label: "Firebase",
-          sub: "Login y datos",
-          detail: "Autenticación y datos de la web.",
-        },
-        api: {
-          label: "API REST",
-          sub: "Node.js + Express",
-          detail: "Servicio del equipo con autenticación, validación y documentación.",
-        },
-        db: {
-          label: "PostgreSQL",
-          sub: "Base de datos",
-          detail: "Datos del servicio.",
-        },
-      },
-      flows: [
-        { label: "Web", nodes: ["web", "firebase"] },
-        { label: "Servicio", nodes: ["web", "api", "db"] },
-      ],
-    },
-  },
 ];
 
 export const experience = [

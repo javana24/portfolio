@@ -35,6 +35,24 @@ export function Projects() {
                   <span className="text-sm text-[var(--muted)]">{project.year}</span>
                 </div>
 
+                {project.image && (
+                  <div className="mt-6 overflow-hidden rounded-xl border border-[var(--line)] bg-white shadow-sm">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.image.src}
+                      alt={project.image.alt}
+                      width={project.image.width}
+                      height={project.image.height}
+                      loading="lazy"
+                      className="block h-auto w-full"
+                      onError={(event) => {
+                        const wrapper = event.currentTarget.parentElement;
+                        if (wrapper) wrapper.style.display = "none";
+                      }}
+                    />
+                  </div>
+                )}
+
                 <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--ink-soft)] md:text-lg">
                   {project.summary}
                 </p>

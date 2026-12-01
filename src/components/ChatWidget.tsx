@@ -88,7 +88,7 @@ export function ChatWidget() {
     ask(value);
   };
 
-  const suggestions = chat.topics.filter((topic) => !asked.includes(topic.id)).slice(0, 4);
+  const suggestions = chat.topics.filter((topic) => !asked.includes(topic.id)).slice(0, 3);
 
   return (
     <>
@@ -173,7 +173,7 @@ export function ChatWidget() {
           </div>
 
           {suggestions.length > 0 && (
-            <div className="flex gap-2 overflow-x-auto border-t border-[var(--line)] px-3 py-2">
+            <div className="flex flex-wrap gap-2 border-t border-[var(--line)] px-3 py-2">
               {suggestions.map((topic) => (
                 <button
                   key={topic.id}

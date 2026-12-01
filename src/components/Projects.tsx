@@ -11,7 +11,7 @@ export function Projects() {
         <FadeIn>
           <h2 className="section-title">Proyectos</h2>
           <p className="section-lead">
-            Lo que hago en mi trabajo actual, lo que aprendí en IUITLM y los proyectos en equipo que más me han hecho crecer.
+            Lo que hago en mi trabajo actual, el proyecto que más me define y lo que aprendí en IUITLM.
           </p>
         </FadeIn>
 

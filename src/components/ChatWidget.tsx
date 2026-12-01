@@ -25,9 +25,11 @@ function findAnswer(input: string): ChatAnswer {
   for (const topic of chat.topics) {
     let score = 0;
     for (const raw of topic.keywords) {
-      const keyword = normalize(raw);
+      // Las palabras con "~" son genéricas y pesan menos que las concretas.
+      const weak = raw.startsWith("~");
+      const keyword = normalize(weak ? raw.slice(1) : raw);
       const hit = keyword.length <= 3 ? words.has(keyword) : text.includes(keyword);
-      if (hit) score += 1;
+      if (hit) score += weak ? 0.5 : 1;
     }
     if (score > bestScore) {
       best = topic;

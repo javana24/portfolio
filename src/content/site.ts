@@ -15,6 +15,7 @@ export const site = {
     github: "https://github.com/javana24",
     linkedin: "https://www.linkedin.com/in/javier-ballesteros-dev/",
     email: "mailto:javibamar06@gmail.com",
+    cv: "/CV-Javier_Ballesteros.pdf",
   },
 } as const;
 
@@ -409,6 +410,7 @@ export const chat = {
         links: [
           { label: site.email, href: site.links.email },
           { label: "LinkedIn", href: site.links.linkedin },
+          { label: "Descargar CV", href: site.links.cv },
         ],
       },
     },

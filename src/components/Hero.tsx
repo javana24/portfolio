@@ -60,6 +60,14 @@ export function Hero() {
               Escríbeme
             </a>
             <a
+              href={site.links.cv}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary px-5 py-3 text-sm"
+            >
+              Descargar CV
+            </a>
+            <a
               href={site.links.github}
               target="_blank"
               rel="noopener noreferrer"

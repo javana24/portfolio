@@ -23,6 +23,14 @@ export function Contact() {
                 {site.email}
               </a>
               <a
+                href={site.links.cv}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost-dark px-5 py-3 text-sm"
+              >
+                Descargar CV
+              </a>
+              <a
                 href={site.links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
